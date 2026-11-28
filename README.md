@@ -183,3 +183,48 @@ Starter тестүүд assertNotNull болон муж шалгасан assertTr
 45 мутантын бодит зан төлөв өөрчлөгдөх үндэслэл тодорхой; 36.1-ийг тест дутуу гэсэн урьдчилсан ангиллаар бүртгэж, B1/B2 хэмжилтээр баталгаажуулна. Equivalent мутант гэж зөвхөн тест амжилттай үлдсэн шалтгаанаар ангилахгүй.
 
 [Ангиллын автомат шалгалт](results/part-A-validation.txt)
+
+## 5. Хэсэг B — Тестүүдийг сайжруулах
+
+### 5.1. B1 — Assertion-уудыг хүчтэй болгох
+
+Starter-ийн 5 assertNotNull, 8 assertTrue assertion-ийг
+нийт 13 assertEquals assertion-оор сольсон.
+6 assertThrows assertion болон тестийн оролтуудыг хэвээр үлдээсэн.
+
+| Үзүүлэлт | Starter | B1 |
+|---|---:|---:|
+| JUnit tests | 6 | 6 |
+| Line Coverage | 25/25 (100%) | 25/25 (100%) |
+| Branch Coverage | 38/41 | 38/41 |
+| Generated mutations | 63 | 63 |
+| Killed | 17 | 45 |
+| Survived | 46 | 18 |
+| No coverage | 0 | 0 |
+| Mutation Coverage | 27% | 71% |
+| Test Strength | 27% | 71% |
+
+PIT-ийн бодит гаралт:
+
+    >> Generated 63 mutations Killed 45 (71%)
+    >> Mutations with no coverage 0. Test strength 71%
+
+![PIT B1 report](screenshots/pit-B1.png)
+
+B1-ийн үр дүнд нэмэлт 28 мутант устаж, mutation coverage
+44 процентын пунктээр өссөн боловч JaCoCo хамралт өөрчлөгдөөгүй.
+Энэ нь assertion-ийн чанар нь кодын хамралтаас тусдаа
+тестийн чанарын чухал үзүүлэлт болохыг баталж байна.
+
+Үлдсэн 18 мутантаас 13 нь Conditional Boundary,
+5 нь Remove Conditional ORDER_IF төрөлтэй байна.
+
+A хэсгийн 36.1 Switch мутант B1 дээр KILLED болсон тул
+equivalent биш, тест дутуу байсан нь батлагдсан.
+
+Нотолгоо:
+
+- [B1 PIT гаралт](results/pit-B1.txt)
+- [B1 мутантын тайлан](results/pit-B1-mutants.txt)
+- [B1 Maven verify](results/mvn-verify-B1.txt)
+- [B1 JaCoCo CSV](results/jacoco-B1.csv)

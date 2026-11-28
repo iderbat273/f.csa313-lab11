@@ -1,0 +1,489 @@
+===== PIT CLASS REPORT =====
+Report: target/pit-reports/mn.edu.must.sqat/ScholarshipCalculator.java.html
+
+Mutations
+20
+1.
+1
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_invalidInputs_throw()]
+removed conditional - replaced comparison check with true → KILLED
+2.
+2
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with true → KILLED
+3.
+3
+Location :
+letterGrade
+Killed by :
+none
+changed conditional boundary → SURVIVED
+4.
+4
+Location :
+letterGrade
+Killed by :
+none
+changed conditional boundary → SURVIVED
+5.
+5
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with false → KILLED
+6.
+6
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_invalidInputs_throw()]
+removed conditional - replaced comparison check with false → KILLED
+23
+1.
+1
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade → KILLED
+2.
+2
+Location :
+letterGrade
+Killed by :
+none
+changed conditional boundary → SURVIVED
+3.
+3
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with true → KILLED
+4.
+4
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with false → KILLED
+24
+1.
+1
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with true → KILLED
+2.
+2
+Location :
+letterGrade
+Killed by :
+none
+changed conditional boundary → SURVIVED
+3.
+3
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with false → KILLED
+4.
+4
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade → KILLED
+25
+1.
+1
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with true → KILLED
+2.
+2
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with false → KILLED
+3.
+3
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade → KILLED
+4.
+4
+Location :
+letterGrade
+Killed by :
+none
+changed conditional boundary → SURVIVED
+26
+1.
+1
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with false → KILLED
+2.
+2
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade → KILLED
+3.
+3
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+removed conditional - replaced comparison check with true → KILLED
+4.
+4
+Location :
+letterGrade
+Killed by :
+none
+changed conditional boundary → SURVIVED
+27
+1.
+1
+Location :
+letterGrade
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()]
+replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade → KILLED
+31
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_invalidInputs_throw()]
+removed conditional - replaced equality check with false → KILLED
+2.
+2
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_invalidInputs_throw()]
+removed conditional - replaced equality check with true → KILLED
+3.
+3
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+removed conditional - replaced equality check with false → KILLED
+4.
+4
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+removed conditional - replaced equality check with true → KILLED
+36
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+Changed switch default to be first case → KILLED
+37
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+Replaced double addition with subtraction → KILLED
+38
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+Replaced double addition with subtraction → KILLED
+39
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+Replaced double addition with subtraction → KILLED
+40
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+Replaced double addition with subtraction → KILLED
+44
+1.
+1
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+replaced double return with 0.0d for mn/edu/must/sqat/ScholarshipCalculator::gpa → KILLED
+2.
+2
+Location :
+gpa
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()]
+Replaced double division with multiplication → KILLED
+48
+1.
+1
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+2.
+2
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_invalidInputs_throw()]
+removed conditional - replaced comparison check with false → KILLED
+3.
+3
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+4.
+4
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+5.
+5
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_invalidInputs_throw()]
+removed conditional - replaced comparison check with true → KILLED
+6.
+6
+Location :
+scholarship
+Killed by :
+none
+removed conditional - replaced comparison check with true → SURVIVED
+7.
+7
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with true → KILLED
+8.
+8
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+changed conditional boundary → KILLED
+9.
+9
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+51
+1.
+1
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced equality check with false → KILLED
+2.
+2
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced equality check with true → KILLED
+52
+1.
+1
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+replaced int return with 0 for mn/edu/must/sqat/ScholarshipCalculator::scholarship → KILLED
+2.
+2
+Location :
+scholarship
+Killed by :
+none
+removed conditional - replaced comparison check with true → SURVIVED
+3.
+3
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+4.
+4
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+5.
+5
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+6.
+6
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+7.
+7
+Location :
+scholarship
+Killed by :
+none
+removed conditional - replaced comparison check with true → SURVIVED
+53
+1.
+1
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+2.
+2
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+3.
+3
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+replaced int return with 0 for mn/edu/must/sqat/ScholarshipCalculator::scholarship → KILLED
+4.
+4
+Location :
+scholarship
+Killed by :
+none
+removed conditional - replaced comparison check with true → SURVIVED
+5.
+5
+Location :
+scholarship
+Killed by :
+none
+removed conditional - replaced comparison check with true → SURVIVED
+6.
+6
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+7.
+7
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+54
+1.
+1
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+replaced int return with 0 for mn/edu/must/sqat/ScholarshipCalculator::scholarship → KILLED
+2.
+2
+Location :
+scholarship
+Killed by :
+none
+changed conditional boundary → SURVIVED
+3.
+3
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with true → KILLED
+4.
+4
+Location :
+scholarship
+Killed by :
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()]
+removed conditional - replaced comparison check with false → KILLED
+Active mutators
+CONDITIONALS_BOUNDARY
+EMPTY_RETURNS
+EXPERIMENTAL_SWITCH
+FALSE_RETURNS
+INCREMENTS
+INVERT_NEGS
+MATH
+NULL_RETURNS
+PRIMITIVE_RETURNS
+REMOVE_CONDITIONALS_EQUAL_ELSE
+REMOVE_CONDITIONALS_EQUAL_IF
+REMOVE_CONDITIONALS_ORDER_ELSE
+REMOVE_CONDITIONALS_ORDER_IF
+TRUE_RETURNS
+VOID_METHOD_CALLS
+Tests examined
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_returnsExpectedAverage()] (0 ms)
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_returnsExpectedPercent()] (11 ms)
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:gpa_invalidInputs_throw()] (1 ms)
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_returnsExpectedGradeForAllRanges()] (0 ms)
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:letterGrade_invalidInputs_throw()] (2 ms)
+mn.edu.must.sqat.ScholarshipCalculatorTest.[engine:junit-jupiter]/[class:mn.edu.must.sqat.ScholarshipCalculatorTest]/[method:scholarship_invalidInputs_throw()] (0 ms)
+Report generated by
+PIT
+1.16.1
