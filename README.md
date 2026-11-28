@@ -111,3 +111,75 @@ Starter тестүүд assertNotNull болон муж шалгасан assertTr
 илрүүлж чадахгүй байна.
 Нийт 63 мутантаас 46 нь амьд үлдсэн бөгөөд тестийн assertion
 болон зааг утгын шалгалтыг сайжруулах шаардлагатай.
+
+## 4. Хэсэг A — Амьд мутантуудын ангилал
+
+Эхний PIT хэмжилт: 63 мутант, KILLED 17, SURVIVED 46, NO_COVERAGE 0.
+Мутантын ID нь эх кодын мөр болон тухайн мөрийн мутантын дугаар юм.
+Нөхцөлийг true/false болгох PIT тайлбар нь bytecode-ийн салаанд хамаардаг тул эх кодын boolean илэрхийлэлтэй заавал ижил чиглэлтэй биш.
+
+| Мөр | Мутантын ID | Мутаци (PIT-ийн тайлбар) | Ангилал | Үндэслэл | Арга хэмжээ |
+|---:|---|---|---|---|---|
+| 20 | 20.3 | changed conditional boundary | Тест дутуу | 0 эсвэл 100 гэсэн хүчинтэй оноог хориглох тул бодит зан төлөв өөрчлөгдөнө. | B2: 0 -> F; 100 -> A |
+| 20 | 20.4 | changed conditional boundary | Тест дутуу | 0 эсвэл 100 гэсэн хүчинтэй оноог хориглох тул бодит зан төлөв өөрчлөгдөнө. | B2: 0 -> F; 100 -> A |
+| 23 | 23.1 | replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade | Тест дутуу | A биш хоосон мөр буцаасан ч assertNotNull амжилттай болно. | B1: letterGrade(95) -> A |
+| 23 | 23.2 | changed conditional boundary | Тест дутуу | 90 оноонд A биш B буцаах тул equivalent биш. | B2: 90 -> A; 89.99 -> B |
+| 23 | 23.3 | removed conditional - replaced comparison check with true | Тест дутуу | A салааг албадан сонгох эсвэл алгасахад A/B ангилал өөрчлөгдөнө. | B1: 95 -> A; 85 -> B |
+| 23 | 23.4 | removed conditional - replaced comparison check with false | Тест дутуу | A салааг албадан сонгох эсвэл алгасахад A/B ангилал өөрчлөгдөнө. | B1: 95 -> A; 85 -> B |
+| 24 | 24.1 | removed conditional - replaced comparison check with true | Тест дутуу | B салааг албадан сонгох эсвэл алгасахад B/C ангилал өөрчлөгдөнө. | B1: 85 -> B; 75 -> C |
+| 24 | 24.2 | changed conditional boundary | Тест дутуу | 80 оноонд B биш C буцаах тул equivalent биш. | B2: 80 -> B; 79.99 -> C |
+| 24 | 24.3 | removed conditional - replaced comparison check with false | Тест дутуу | B салааг албадан сонгох эсвэл алгасахад B/C ангилал өөрчлөгдөнө. | B1: 85 -> B; 75 -> C |
+| 24 | 24.4 | replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade | Тест дутуу | B биш хоосон мөр буцаасан ч assertNotNull амжилттай болно. | B1: letterGrade(85) -> B |
+| 25 | 25.1 | removed conditional - replaced comparison check with true | Тест дутуу | C салааг албадан сонгох эсвэл алгасахад C/D ангилал өөрчлөгдөнө. | B1: 75 -> C; 65 -> D |
+| 25 | 25.2 | removed conditional - replaced comparison check with false | Тест дутуу | C салааг албадан сонгох эсвэл алгасахад C/D ангилал өөрчлөгдөнө. | B1: 75 -> C; 65 -> D |
+| 25 | 25.3 | replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade | Тест дутуу | C биш хоосон мөр буцаасан ч assertNotNull амжилттай болно. | B1: letterGrade(75) -> C |
+| 25 | 25.4 | changed conditional boundary | Тест дутуу | 70 оноонд C биш D буцаах тул equivalent биш. | B2: 70 -> C; 69.99 -> D |
+| 26 | 26.1 | removed conditional - replaced comparison check with false | Тест дутуу | D салааг албадан сонгох эсвэл алгасахад D/F ангилал өөрчлөгдөнө. | B1: 65 -> D; 30 -> F |
+| 26 | 26.2 | replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade | Тест дутуу | D биш хоосон мөр буцаасан ч assertNotNull амжилттай болно. | B1: letterGrade(65) -> D |
+| 26 | 26.3 | removed conditional - replaced comparison check with true | Тест дутуу | D салааг албадан сонгох эсвэл алгасахад D/F ангилал өөрчлөгдөнө. | B1: 65 -> D; 30 -> F |
+| 26 | 26.4 | changed conditional boundary | Тест дутуу | 60 оноонд D биш F буцаах тул equivalent биш. | B2: 60 -> D; 59.99 -> F |
+| 27 | 27.1 | replaced return value with "" for mn/edu/must/sqat/ScholarshipCalculator::letterGrade | Тест дутуу | F биш хоосон мөр буцаасан ч assertNotNull амжилттай болно. | B1: letterGrade(30) -> F |
+| 36 | 36.1 | Changed switch default to be first case | Тест дутуу (урьдчилсан) | Default чиглэл өөрчлөгдсөн тул F-ийн голч буруу болох боломжтой; Java String switch-ийн bytecode дээр equivalent байх эсэхийг B1/B2 үр дүнгээр нягтална. | B1: gpa([40]) -> 0.0; B2: F дангаар; үлдвэл bytecode шинжилнэ |
+| 38 | 38.1 | Replaced double addition with subtraction | Тест дутуу | B-ийн 3 оноог хасвал [95,85]-ийн голч 3.5 биш 0.5 болох ч сул мужийн шалгалтыг давна. | B1: gpa([95,85]) -> 3.5 |
+| 40 | 40.1 | Replaced double addition with subtraction | Тест дутуу | D-ийн 1 оноог хасвал [75,65]-ийн голч 1.5 биш 0.5 болох ч сул мужийн шалгалтыг давна. | B1: gpa([75,65]) -> 1.5 |
+| 44 | 44.1 | replaced double return with 0.0d for mn/edu/must/sqat/ScholarshipCalculator::gpa | Тест дутуу | Эерэг голчийн оронд 0.0 буцаасан ч 0-4 мужийн assertion давна. | B1: gpa([95,85]) -> 3.5 |
+| 48 | 48.1 | changed conditional boundary | Тест дутуу | GPA 0 эсвэл кредит 0 гэсэн хүчинтэй заагийг буруу хориглож exception үүсгэнэ. | B2: (0,12,false) -> 0; (3.1,0,false) -> 50 |
+| 48 | 48.4 | changed conditional boundary | Тест дутуу | GPA 0 эсвэл кредит 0 гэсэн хүчинтэй заагийг буруу хориглож exception үүсгэнэ. | B2: (0,12,false) -> 0; (3.1,0,false) -> 50 |
+| 48 | 48.6 | removed conditional - replaced comparison check with true | Тест дутуу | Сөрөг GPA шалгах нөхцөл алгасагдвал хүчин төгөлдөр бус оролт exception үүсгэхгүй. | B2: (-0.01,12,false) -> IllegalArgumentException |
+| 51 | 51.1 | removed conditional - replaced equality check with false | Тест дутуу | Сахилгын зөрчлийн нөхцөлийг албадан өөрчилбөл тэтгэлэг авах эрх өөрчлөгдөнө. | B1: (4.0,20,true) -> 0; (3.9,16,false) -> 100 |
+| 51 | 51.2 | removed conditional - replaced equality check with true | Тест дутуу | Сахилгын зөрчлийн нөхцөлийг албадан өөрчилбөл тэтгэлэг авах эрх өөрчлөгдөнө. | B1: (4.0,20,true) -> 0; (3.9,16,false) -> 100 |
+| 52 | 52.1 | replaced int return with 0 for mn/edu/must/sqat/ScholarshipCalculator::scholarship | Тест дутуу | 100 хувийн оронд 0 буцаасан ч 0-100 мужийн assertion давна. | B1: (3.9,16,false) -> 100 |
+| 52 | 52.2 | removed conditional - replaced comparison check with true | Тест дутуу | 100 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.9,16,false), (3.5,13,false); B2: (3.8,15,false) -> 100; (3.79,15,false) -> 70; (3.8,14,false) -> 70 |
+| 52 | 52.3 | removed conditional - replaced comparison check with false | Тест дутуу | 100 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.9,16,false), (3.5,13,false); B2: (3.8,15,false) -> 100; (3.79,15,false) -> 70; (3.8,14,false) -> 70 |
+| 52 | 52.4 | changed conditional boundary | Тест дутуу | 100 хувийн эрхийн зааг дээр тэнцүү утгыг хасахад бодит тэтгэлэг багасна. | B2: (3.8,15,false) -> 100; (3.79,15,false) -> 70; (3.8,14,false) -> 70 |
+| 52 | 52.5 | removed conditional - replaced comparison check with false | Тест дутуу | 100 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.9,16,false), (3.5,13,false); B2: (3.8,15,false) -> 100; (3.79,15,false) -> 70; (3.8,14,false) -> 70 |
+| 52 | 52.6 | changed conditional boundary | Тест дутуу | 100 хувийн эрхийн зааг дээр тэнцүү утгыг хасахад бодит тэтгэлэг багасна. | B2: (3.8,15,false) -> 100; (3.79,15,false) -> 70; (3.8,14,false) -> 70 |
+| 52 | 52.7 | removed conditional - replaced comparison check with true | Тест дутуу | 100 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.9,16,false), (3.5,13,false); B2: (3.8,15,false) -> 100; (3.79,15,false) -> 70; (3.8,14,false) -> 70 |
+| 53 | 53.1 | removed conditional - replaced comparison check with false | Тест дутуу | 70 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.5,13,false), (3.1,5,false); B2: (3.4,12,false) -> 70; (3.39,12,false) -> 50; (3.4,11,false) -> 50 |
+| 53 | 53.2 | changed conditional boundary | Тест дутуу | 70 хувийн эрхийн зааг дээр тэнцүү утгыг хасахад бодит тэтгэлэг багасна. | B2: (3.4,12,false) -> 70; (3.39,12,false) -> 50; (3.4,11,false) -> 50 |
+| 53 | 53.3 | replaced int return with 0 for mn/edu/must/sqat/ScholarshipCalculator::scholarship | Тест дутуу | 70 хувийн оронд 0 буцаасан ч 0-100 мужийн assertion давна. | B1: (3.5,13,false) -> 70 |
+| 53 | 53.4 | removed conditional - replaced comparison check with true | Тест дутуу | 70 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.5,13,false), (3.1,5,false); B2: (3.4,12,false) -> 70; (3.39,12,false) -> 50; (3.4,11,false) -> 50 |
+| 53 | 53.5 | removed conditional - replaced comparison check with true | Тест дутуу | 70 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.5,13,false), (3.1,5,false); B2: (3.4,12,false) -> 70; (3.39,12,false) -> 50; (3.4,11,false) -> 50 |
+| 53 | 53.6 | changed conditional boundary | Тест дутуу | 70 хувийн эрхийн зааг дээр тэнцүү утгыг хасахад бодит тэтгэлэг багасна. | B2: (3.4,12,false) -> 70; (3.39,12,false) -> 50; (3.4,11,false) -> 50 |
+| 53 | 53.7 | removed conditional - replaced comparison check with false | Тест дутуу | 70 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.5,13,false), (3.1,5,false); B2: (3.4,12,false) -> 70; (3.39,12,false) -> 50; (3.4,11,false) -> 50 |
+| 54 | 54.1 | replaced int return with 0 for mn/edu/must/sqat/ScholarshipCalculator::scholarship | Тест дутуу | 50 хувийн оронд 0 буцаасан ч 0-100 мужийн assertion давна. | B1: (3.1,5,false) -> 50 |
+| 54 | 54.2 | changed conditional boundary | Тест дутуу | 50 хувийн эрхийн зааг дээр тэнцүү утгыг хасахад бодит тэтгэлэг багасна. | B2: (3.0,0,false) -> 50; (2.99,0,false) -> 0 |
+| 54 | 54.3 | removed conditional - replaced comparison check with true | Тест дутуу | 50 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.1,5,false), (2.0,1,false); B2: (3.0,0,false) -> 50; (2.99,0,false) -> 0 |
+| 54 | 54.4 | removed conditional - replaced comparison check with false | Тест дутуу | 50 хувийн нөхцөлийг албадан сонгох эсвэл алгасахад тэтгэлгийн бодит хэмжээ өөрчлөгдөнө. | B1: (3.1,5,false), (2.0,1,false); B2: (3.0,0,false) -> 50; (2.99,0,false) -> 0 |
+
+### 4.1. Нэгтгэл
+
+| Мутацийн төрөл | SURVIVED |
+|---|---:|
+| Removed comparison conditional | 19 |
+| Removed equality conditional | 2 |
+| Changed conditional boundary | 13 |
+| Empty object return | 5 |
+| Primitive return | 4 |
+| Switch default | 1 |
+| Math operation | 2 |
+| **Нийт** | **46** |
+
+45 мутантын бодит зан төлөв өөрчлөгдөх үндэслэл тодорхой; 36.1-ийг тест дутуу гэсэн урьдчилсан ангиллаар бүртгэж, B1/B2 хэмжилтээр баталгаажуулна. Equivalent мутант гэж зөвхөн тест амжилттай үлдсэн шалтгаанаар ангилахгүй.
+
+[Ангиллын автомат шалгалт](results/part-A-validation.txt)

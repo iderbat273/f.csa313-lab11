@@ -1,0 +1,11 @@
+===== PART A VALIDATION =====
+Total PIT mutants: 63
+KILLED: 17
+SURVIVED: 46
+Documented: 46
+Unique documented: 46
+Missing: []
+Extra: []
+Duplicates: []
+PASS: All 46 surviving mutant IDs documented exactly once.
+NOTE: Switch mutant 36.1 classification is provisional until measured.
