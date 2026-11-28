@@ -335,3 +335,112 @@ Production код, PIT-ийн хувилбар, STRONGER операторууд
 - [B2 PIT](results/pit-B2.txt)
 - [B2 Maven verify](results/mvn-verify-B2.txt)
 - [B2 JaCoCo CSV](results/jacoco-B2.csv)
+
+## 6. Хэсэг C — PIT-гүйгээр гар мутаци хийх
+
+### 6.1. Conditional boundary мутаци
+
+ScholarshipCalculator.java файлын 52-р мөрийн
+нөхцөлийг гараар түр өөрчилсөн.
+
+Original:
+
+    if (gpa >= 3.8 && credits >= 15) return 100;
+
+Mutant:
+
+    if (gpa > 3.8 && credits >= 15) return 100;
+
+Мутацитай код дээр mvn test ажиллуулсан.
+
+| Үзүүлэлт | Үр дүн |
+|---|---|
+| Тестийн класс | ScholarshipBoundaryTest |
+| Тестийн метод | scholarship_gpa38AndCredits15_returns100 |
+| Тестийн мөр | 61 |
+| Оролт | GPA 3.8, credits 15, false |
+| Expected | 100 |
+| Actual | 70 |
+| Tests run | 18 |
+| Failures | 1 |
+| Errors | 0 |
+| Skipped | 0 |
+| Maven exit code | 1 |
+| Build | BUILD FAILURE |
+
+Бодит алдааны гаралт:
+
+    org.opentest4j.AssertionFailedError: expected: <100> but was: <70>
+
+    ScholarshipBoundaryTest.scholarship_gpa38AndCredits15_returns100:61 expected: <100> but was: <70>
+
+    Tests run: 18, Failures: 1, Errors: 0, Skipped: 0
+
+    Maven exit code: 1
+
+GPA яг 3.8, кредит 15 үед анхны код 100 хувийн
+тэтгэлэг олгоно. Харин мутантын хатуу их нөхцөл
+биелэхгүй тул дараагийн нөхцөлөөр 70 хувь буцаана.
+
+B2-ийн зааг утгын тест энэ зөрүүг assertEquals
+ашиглан илрүүлсэн учраас гар мутант KILLED болсон.
+
+### 6.2. Production кодыг сэргээх
+
+Туршилтын дараа git restore ашиглан production
+кодыг анхны төлөвт бүрэн сэргээсэн.
+
+| Туршилт | Tests | Failures | Errors | Exit code |
+|---|---:|---:|---:|---:|
+| B2 original | 18 | 0 | 0 | 0 |
+| Manual mutant | 18 | 1 | 0 | 1 |
+| Restored original | 18 | 0 | 0 | 0 |
+
+Сэргээсэн код дээр mvn clean verify амжилттай
+ажиллаж, бүх 18 тест PASS болсон.
+
+SHA-256 шалгалт OK бөгөөд Starter commit-той
+харьцуулахад src/main, pom.xml болон .gitignore
+өөрчлөгдөөгүй.
+
+Мутацитай production кодыг commit хийгээгүй.
+
+Нотолгоо:
+
+- [Manual mutant log](results/mvn-test-manual-mutant.txt)
+- [Restored original log](results/mvn-verify-restored.txt)
+- [Source SHA-256](results/source-start.sha256)
+
+### 6.3. Өөрийн зохиосон equivalent мутант
+
+ScholarshipCalculator.java файлын 48-р мөр:
+
+Original:
+
+    credits < 0
+
+Equivalent mutant:
+
+    credits <= -1
+
+| Credits | Original | Equivalent |
+|---:|---|---|
+| -100 | true | true |
+| -2 | true | true |
+| -1 | true | true |
+| 0 | false | false |
+| 1 | false | false |
+| 15 | false | false |
+
+Үндэслэл:
+
+Credits нь Java-ийн int төрөлтэй бөгөөд -1 болон 0-ийн
+хооронд бүхэл тоо байхгүй тул дээрх хоёр нөхцөл бүх
+боломжит int оролтод ижил утгатай.
+Иймээс методын буцаах утга болон exception үүсэх
+нөхцөл өөрчлөгдөхгүй учраас зан төлөв шалгах ямар ч
+тест энэ мутантыг анхны кодоос ялгах боломжгүй.
+
+Энэ нь өөрийн зохиосон equivalent mutant-ийн онолын
+жишээ бөгөөд PIT-ийн үүсгэсэн 63 мутантад хамаарахгүй.
+Уг өөрчлөлтийг production кодод хадгалаагүй.
