@@ -228,3 +228,110 @@ equivalent биш, тест дутуу байсан нь батлагдсан.
 - [B1 мутантын тайлан](results/pit-B1-mutants.txt)
 - [B1 Maven verify](results/mvn-verify-B1.txt)
 - [B1 JaCoCo CSV](results/jacoco-B1.csv)
+
+### 5.2. B2 — Зааг утгын тестүүд
+
+B1-ийн 6 тестийг хэвээр хадгалж, ScholarshipBoundaryTest
+класст 12 шинэ тестийн метод нэмсэн.
+
+| Шалгах нөхцөл | Оролт | Хүлээгдэж буй үр дүн |
+|---|---|---|
+| A зааг | 90 / 89.99 | A / B |
+| B зааг | 80 / 79.99 | B / C |
+| C зааг | 70 / 69.99 | C / D |
+| D зааг | 60 / 59.99 | D / F |
+| Онооны хязгаар | 0 / 100 | F / A |
+| Хүчингүй оноо | -0.01 / 100.01 | Exception |
+| GPA A, B, C, D, F | 95, 85, 75, 65, 30 тус бүр | 4, 3, 2, 1, 0 |
+| Холимог GPA | [90,80,70,60,0] | 2.0 |
+| 100 хувийн зааг | GPA 3.8, credits 15 | 100 |
+| GPA заагийн өмнө | GPA 3.79, credits 15 | 70 |
+| Кредитийн заагийн өмнө | GPA 3.9, credits 14 | 70 |
+| 70 хувийн зааг | GPA 3.4, credits 12 | 70 |
+| GPA заагийн өмнө | GPA 3.39, credits 12 | 50 |
+| Кредитийн заагийн өмнө | GPA 3.5, credits 11 | 50 |
+| 50 хувийн зааг | GPA 3.0 / 2.99, credits 10 | 50 / 0 |
+| GPA доод хязгаар | GPA 0, credits 12 | 0 |
+| GPA дээд хязгаар | GPA 4, credits 15 | 100 |
+| Кредитийн доод хязгаар | GPA 3.0, credits 0 | 50 |
+| Хүчингүй GPA | -0.01 / 4.01 | Exception |
+| Хүчингүй кредит | -1 | Exception |
+| Сахилгын зөрчил | GPA 4, credits 20, true | 0 |
+
+GPA болон кредитийн нөхцөлийг бие даан шалгаснаар
+нөхцөлийг албадан өөрчилсөн мутантуудыг илрүүлсэн.
+Яг зааг утгуудыг шалгаснаар conditional boundary
+мутантууд бүгд KILLED болсон.
+
+### 5.3. Гурван хэмжилтийн харьцуулалт
+
+| Үзүүлэлт | Starter | B1 | B2 |
+|---|---:|---:|---:|
+| JUnit tests | 6 | 6 | 18 |
+| Instruction Coverage | 152/152 | 152/152 | 152/152 |
+| Line Coverage | 25/25 | 25/25 | 25/25 |
+| Branch Coverage | 38/41 | 38/41 | 41/41 |
+| Generated mutations | 63 | 63 | 63 |
+| Killed | 17 | 45 | 63 |
+| Survived | 46 | 18 | 0 |
+| No coverage | 0 | 0 | 0 |
+| Mutation Coverage | 27% | 71% | 100% |
+| Test Strength | 27% | 71% | 100% |
+| Maven exit code | 0 | 0 | 0 |
+
+Starter-аас B1 хүртэл 28, B1-ээс B2 хүртэл
+18 мутант нэмж устгасан.
+
+PIT-ийн тайланд харуулсан бүхэл хувиар mutation coverage
+27%-аас 71%, дараа нь 100% болж, нийт 73 процентын
+пунктээр өссөн.
+
+B2-ийн бодит PIT гаралт:
+
+    >> Line Coverage (for mutated classes only): 25/25 (100%)
+    >> Generated 63 mutations Killed 63 (100%)
+    >> Mutations with no coverage 0. Test strength 100%
+
+JUnit: Tests run: 18, Failures: 0, Errors: 0, Skipped: 0.
+
+Mutation Coverage >= 85% шаардлагыг бүрэн хангасан.
+
+![Final PIT report](screenshots/pit-B2.png)
+
+![Final JaCoCo report](screenshots/jacoco-B2.png)
+
+### 5.4. Мутацийн төрлөөр харьцуулсан үр дүн
+
+| Mutation operator | Generated | Starter Killed | B1 Killed | B2 Killed |
+|---|---:|---:|---:|---:|
+| Remove Conditional ORDER_ELSE | 14 | 5 | 14 | 14 |
+| Primitive Returns | 4 | 0 | 4 | 4 |
+| Conditional Boundary | 14 | 1 | 1 | 14 |
+| Switch | 1 | 0 | 1 | 1 |
+| Remove Conditional EQUAL_ELSE | 3 | 2 | 3 | 3 |
+| Remove Conditional ORDER_IF | 14 | 4 | 9 | 14 |
+| Math | 5 | 3 | 5 | 5 |
+| Empty Returns | 5 | 0 | 5 | 5 |
+| Remove Conditional EQUAL_IF | 3 | 2 | 3 | 3 |
+| Нийт | 63 | 17 | 45 | 63 |
+
+### 5.5. A хэсгийн ангиллын эцсийн баталгаажуулалт
+
+- Анхны SURVIVED мутант: 46.
+- Тест дутуу гэж батлагдсан: 46.
+- PIT-ийн үүсгэсэн equivalent мутант: 0.
+- Эцсийн SURVIVED: 0.
+
+36.1 Switch мутант B1 дээр KILLED болсон тул
+урьдчилсан ангилал батлагдсан.
+
+Production код, PIT-ийн хувилбар, STRONGER операторууд
+болон pom.xml тохиргоог өөрчлөхгүйгээр 100%-д хүрсэн.
+
+Нотолгоо:
+
+- [Starter PIT](results/pit-start.txt)
+- [B1 PIT](results/pit-B1.txt)
+- [B2 PIT](results/pit-B2.txt)
+- [B2 Maven verify](results/mvn-verify-B2.txt)
+- [B2 JaCoCo CSV](results/jacoco-B2.csv)
